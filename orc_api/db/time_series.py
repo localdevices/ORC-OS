@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, Float, Integer, event, text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, event, false, text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from orc_api.db import RemoteBase
@@ -45,6 +45,26 @@ class TimeSeries(RemoteBase):
     wetted_perimeter: Mapped[float] = mapped_column(Float, nullable=True)
     fraction_velocimetry: Mapped[float] = mapped_column(Float, nullable=True)
     misc: Mapped[dict] = mapped_column(JSON, nullable=True)
+    manual_exclude: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        server_default=false(),
+        nullable=False,
+        comment="Flag for manually excluding this record from fitting and quality review.",
+    )
+    exclude_reason: Mapped[str] = mapped_column(String, nullable=True, comment="Reason for manual exclusion.")
+    q_model: Mapped[float] = mapped_column(
+        Float,
+        nullable=True,
+        comment="Discharge modelled with the parameter set referenced by parameter_set_id.",
+    )
+    parameter_set_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("parameter_set.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    parameter_set = relationship("ParameterSet", back_populates="time_series")
     video = relationship("Video", uselist=False, back_populates="time_series")  # foreign_keys=[video_id]
 
     def __str__(self):

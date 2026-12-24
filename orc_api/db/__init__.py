@@ -1,4 +1,4 @@
-"""Database models for NodeORC."""
+"""Database models for ORC-OS."""
 
 import os
 import sqlite3
@@ -15,6 +15,9 @@ from .camera_config import CameraConfig
 from .cross_section import CrossSection
 from .device import Device, DeviceFormStatus, DeviceStatus
 from .disk_management import DiskManagement
+from .model_fit import ModelFit, QualityFlag
+from .model_settings import ModelSettings
+from .parameter_set import ParameterSet
 from .password import Password
 from .recipe import Recipe
 from .service import Service, ServiceParameter
@@ -36,6 +39,10 @@ __all__ = [
     "DeviceFormStatus",
     "DeviceStatus",
     "DiskManagement",
+    "ModelFit",
+    "ModelSettings",
+    "ParameterSet",
+    "QualityFlag",
     "Password",
     "Recipe",
     "Settings",
